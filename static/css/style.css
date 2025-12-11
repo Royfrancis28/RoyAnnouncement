@@ -1,0 +1,38 @@
+/* General body style */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar customization */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Card styling for dashboards and tables */
+.card {
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+/* Notifications panel */
+.notification {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #0d6efd;
+    background-color: #e9f2ff;
+    margin-bottom: 0.75rem;
+    border-radius: 5px;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
