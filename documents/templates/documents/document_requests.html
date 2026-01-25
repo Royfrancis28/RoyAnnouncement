@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Document Requests{% endblock %}
+
+{% block content %}
+<h2>My Document Requests</h2>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <!-- Submit New Request -->
+        <div class="card p-3 shadow-sm mb-4">
+            <h5>Request a New Document</h5>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Document Type</label>
+                    <select name="doc_type" class="form-select" required>
+                        <option value="">Select Document</option>
+                        <option value="TOR">Transcript of Records</option>
+                        <option value="Good Moral">Good Moral Certificate</option>
+                        <option value="Student Cert">Student Certification</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <!-- List of Requests -->
+        <div class="card p-3 shadow-sm">
+            <h5>My Requests</h5>
+            {% if requests %}
+                <ul class="list-group list-group-flush">
+                    {% for r in requests %}
+                        <li class="list-group-item">
+                            {{ r.doc_type }} - <strong>{{ r.status }}</strong>
+                            <br>
+                            <small class="text-muted">{{ r.request_date|date:"M d, Y H:i" }}</small>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No document requests yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

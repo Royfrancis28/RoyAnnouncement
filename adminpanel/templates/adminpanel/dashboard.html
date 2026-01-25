@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - School Portal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Admin Dashboard</h2>
+        <a href="{% url 'admin_logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Students</h5>
+                <h2>{{ students_count }}</h2>
+                <a href="{% url 'manage_students' %}" class="btn btn-primary btn-sm mt-2">Manage</a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Grades</h5>
+                <h2>{{ grades_count }}</h2>
+                <a href="{% url 'manage_grades' %}" class="btn btn-primary btn-sm mt-2">Manage</a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Subjects</h5>
+                <h2>{{ subjects_count }}</h2>
+                <a href="{% url 'manage_subjects' %}" class="btn btn-primary btn-sm mt-2">Manage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Announcements</h5>
+                <h2>{{ announcements_count }}</h2>
+                <a href="{% url 'manage_announcements' %}" class="btn btn-primary btn-sm mt-2">Manage</a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Enrollments</h5>
+                <h2>{{ enrollments_count }}</h2>
+                <a href="{% url 'manage_enrollments' %}" class="btn btn-primary btn-sm mt-2">Manage</a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Document Requests</h5>
+                <h2>{{ documents_count }}</h2>
+                <a href="{% url 'manage_documents' %}" class="btn btn-primary btn-sm mt-2">Manage</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+</style>
+{% endblock %}

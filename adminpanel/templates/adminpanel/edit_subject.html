@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ form.instance.id|yesno:"Edit Subject,Add Subject" }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ form.instance.id|yesno:"Edit Subject,Add Subject" }}</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary mt-2">Save</button>
+        <a href="{% url 'manage_subjects' %}" class="btn btn-secondary mt-2">Cancel</a>
+    </form>
+</div>
+{% endblock %}

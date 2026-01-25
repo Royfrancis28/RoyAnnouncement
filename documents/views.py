@@ -1,12 +1,25 @@
-from django.shortcuts import render
+# documents/views.py
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
-
-# Dummy document requests
-dummy_requests = [
-    {'doc_type': 'TOR', 'status': 'Pending', 'request_date': '2025-11-30', 'pickup_date': '2025-12-10'},
-    {'doc_type': 'Good Moral', 'status': 'Ready', 'request_date': '2025-11-25', 'pickup_date': '2025-12-05'},
-]
+from students.models import StudentProfile
+from .models import DocumentRequest
 
 @login_required
 def document_requests_view(request):
-    return render(request, 'documents/requests.html', {'requests': dummy_requests, 'form': None})
+    student_profile = request.user.studentprofile
+
+    if request.method == 'POST':
+        doc_type = request.POST.get('doc_type')
+        if doc_type:
+            DocumentRequest.objects.create(
+                student=student_profile,
+                doc_type=doc_type
+            )
+            return redirect('document_requests')  # redirect to same page
+
+    # Show student's document requests
+    requests = DocumentRequest.objects.filter(student=student_profile).order_by('-request_date')
+
+    return render(request, 'documents/document_requests.html', {
+        'requests': requests
+    })

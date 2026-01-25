@@ -44,7 +44,9 @@ INSTALLED_APPS = [
     'schedule',
     'announcements',
     'documents',
-
+    'enrollment',
+    'adminpanel',
+    
     'crispy_forms',
 ]
 

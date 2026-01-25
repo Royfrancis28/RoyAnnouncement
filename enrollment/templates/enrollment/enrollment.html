@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Enrollment{% endblock %}
+
+{% block content %}
+<h2>Enrollment Status</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Subject</th>
+            <th>Semester</th>
+            <th>Status</th>
+            <th>Requested On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in enrollments %}
+        <tr>
+            <td>{{ e.subject }}</td>
+            <td>{{ e.semester }}</td>
+            <td>{{ e.status }}</td>
+            <td>{{ e.date_requested|date:"M d, Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">No enrollment requests.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

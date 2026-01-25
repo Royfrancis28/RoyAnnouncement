@@ -27,6 +27,8 @@ urlpatterns = [
     path('schedule/', include('schedule.urls')),          # class schedule
     path('announcements/', include('announcements.urls')),# announcements
     path('documents/', include('documents.urls')),        # document requests
+    path('enrollment/', include('enrollment.urls')),      # enrollment status
+    path('adminpanel/', include('adminpanel.urls')),      # admin panel
 ]
 
 if settings.DEBUG:

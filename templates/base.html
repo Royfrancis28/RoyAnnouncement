@@ -18,41 +18,79 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'student_dashboard' %}">School Portal</a>
+            <!-- Brand link: admin goes to admin dashboard, student to student dashboard -->
+            <a class="navbar-brand" href="{% if user.is_authenticated %}{% if user.is_admin or user.is_superuser %}{% url 'admin_dashboard' %}{% else %}{% url 'student_dashboard' %}{% endif %}{% else %}{% url 'login' %}{% endif %}">School Portal</a>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
                 {% if user.is_authenticated %}
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'student_dashboard' %}">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'grades' %}">Grades</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'schedule' %}">Schedule</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'announcements' %}">Announcements</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'document_requests' %}">Documents</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'profile' %}">Profile</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link btn btn-outline-light ms-2" href="{% url 'logout' %}">Logout</a>
-                    </li>
-                </ul>
+                    {% if user.is_admin or user.is_superuser %}
+                        <!-- Admin Navigation Links -->
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'admin_dashboard' %}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'manage_students' %}">Students</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'manage_grades' %}">Grades</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'manage_subjects' %}">Subjects</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'manage_schedules' %}">Schedule</a> <!-- ADDED -->
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'manage_announcements' %}">Announcements</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'manage_enrollments' %}">Enrollments</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'manage_documents' %}">Documents</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-outline-light ms-2" href="{% url 'admin_logout' %}">Logout</a>
+                            </li>
+                        </ul>
+                    {% else %}
+                        <!-- Student Navigation Links -->
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'student_dashboard' %}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'grades' %}">Grades</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'schedule' %}">Schedule</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'announcements' %}">Announcements</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'document_requests' %}">Documents</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-outline-light ms-2" href="{% url 'logout' %}">Logout</a>
+                            </li>
+                        </ul>
+                    {% endif %}
                 {% else %}
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'login' %}">Login</a>
-                    </li>
-                </ul>
+                    <!-- Guest Navigation Links -->
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Login</a>
+                        </li>
+                    </ul>
                 {% endif %}
             </div>
         </div>

@@ -1,0 +1,8 @@
+student acc:
+username: student
+email: student@gmail.com
+password: sikretpo
+
+admin acc:
+username: admin
+password: admin123

@@ -19,8 +19,34 @@
             
             <form method="POST" novalidate>
                 {% csrf_token %}
-                
-                <!-- Username field -->
+
+                <!-- First Name -->
+                <div class="mb-3">
+                    {{ form.first_name.label_tag }}
+                    {{ form.first_name }}
+                    {% if form.first_name.errors %}
+                        <div class="text-danger small">
+                            {% for error in form.first_name.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Last Name -->
+                <div class="mb-3">
+                    {{ form.last_name.label_tag }}
+                    {{ form.last_name }}
+                    {% if form.last_name.errors %}
+                        <div class="text-danger small">
+                            {% for error in form.last_name.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Username -->
                 <div class="mb-3">
                     {{ form.username.label_tag }}
                     {{ form.username }}
@@ -32,8 +58,8 @@
                         </div>
                     {% endif %}
                 </div>
-                
-                <!-- Email field -->
+
+                <!-- Email -->
                 <div class="mb-3">
                     {{ form.email.label_tag }}
                     {{ form.email }}
@@ -45,8 +71,8 @@
                         </div>
                     {% endif %}
                 </div>
-                
-                <!-- Password1 field -->
+
+                <!-- Password1 -->
                 <div class="mb-3">
                     {{ form.password1.label_tag }}
                     {{ form.password1 }}
@@ -58,8 +84,8 @@
                         </div>
                     {% endif %}
                 </div>
-                
-                <!-- Password2 field -->
+
+                <!-- Password2 -->
                 <div class="mb-3">
                     {{ form.password2.label_tag }}
                     {{ form.password2 }}
@@ -71,10 +97,10 @@
                         </div>
                     {% endif %}
                 </div>
-                
+
                 <button type="submit" class="btn btn-primary w-100 mt-2">Register</button>
             </form>
-            
+
             <div class="mt-3 text-center">
                 <a href="{% url 'login' %}">Already have an account? Login</a>
             </div>

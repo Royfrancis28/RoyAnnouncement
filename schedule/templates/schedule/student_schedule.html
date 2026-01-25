@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}My Schedule{% endblock %}
+
+{% block content %}
+<h2>My Schedule</h2>
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Subject</th>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Room</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sched in schedules %}
+        <tr>
+            <td>{{ sched.subject.name }}</td>
+            <td>{{ sched.day }}</td>
+            <td>{{ sched.start_time|time:"H:i" }} - {{ sched.end_time|time:"H:i" }}</td>
+            <td>{{ sched.room }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center text-muted">No schedule found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

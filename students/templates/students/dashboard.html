@@ -8,8 +8,36 @@
     <div class="row mb-4">
         <div class="col">
             <div class="alert alert-primary">
-                <h4>Welcome, {{ student.get_full_name }}!</h4>
+                <h4>Welcome, {{ user.get_full_name }}!</h4>
                 <p>Here’s your student dashboard.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Grades</h5>
+                <p class="display-6">{{ grades_count }}</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Announcements</h5>
+                <p class="display-6">{{ announcements_count }}</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Enrollments</h5>
+                <p class="display-6">{{ enrollments_count }}</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow p-3">
+                <h5>Documents</h5>
+                <p class="display-6">{{ documents_count }}</p>
             </div>
         </div>
     </div>
@@ -20,6 +48,7 @@
             <div class="card shadow p-3">
                 <h5 class="mb-3">Quick Access</h5>
                 <div class="row text-center">
+                    <!-- Grades -->
                     <div class="col-md-3 mb-3">
                         <a href="{% url 'grades' %}" class="text-decoration-none">
                             <div class="p-3 border rounded hover-shadow">
@@ -28,6 +57,8 @@
                             </div>
                         </a>
                     </div>
+
+                    <!-- Profile -->
                     <div class="col-md-3 mb-3">
                         <a href="{% url 'profile' %}" class="text-decoration-none">
                             <div class="p-3 border rounded hover-shadow">
@@ -36,14 +67,18 @@
                             </div>
                         </a>
                     </div>
+
+                    <!-- Enrollment -->
                     <div class="col-md-3 mb-3">
-                        <a href=" " class="text-decoration-none">
+                        <a href="{% url 'enrollment_status' %}" class="text-decoration-none">
                             <div class="p-3 border rounded hover-shadow">
                                 <i class="bi bi-book fs-2"></i>
                                 <p class="mt-2 mb-0">Enrollment</p>
                             </div>
                         </a>
                     </div>
+
+                    <!-- Announcements -->
                     <div class="col-md-3 mb-3">
                         <a href="{% url 'announcements' %}" class="text-decoration-none">
                             <div class="p-3 border rounded hover-shadow">
@@ -65,7 +100,7 @@
                         {% for note in notifications %}
                             <li class="list-group-item">
                                 {{ note.content }} 
-                                <small class="text-muted d-block">{{ note.created_at }}</small>
+                                <small class="text-muted d-block">{{ note.created_at|date:"M d, Y" }}</small>
                             </li>
                         {% endfor %}
                     </ul>
@@ -80,6 +115,9 @@
 <style>
 .hover-shadow:hover {
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+.card:hover {
     transition: 0.3s;
 }
 </style>
